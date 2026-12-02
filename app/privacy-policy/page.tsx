@@ -108,12 +108,14 @@ export default function PrivacyPolicyPage() {
             </Link>
           </div>
           <div className="flex items-center gap-2">
-            <Link
-              href="/#free-trial"
+            <a
+              href="https://app.laras.ai/login"
+              target="_blank"
+              rel="noopener noreferrer"
               className="shrink-0 rounded-full bg-[#0B1F33] px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white transition hover:bg-[#14745A] active:translate-y-px active:scale-[0.98]"
             >
               Start Free Trial
-            </Link>
+            </a>
           </div>
         </div>
       </header>

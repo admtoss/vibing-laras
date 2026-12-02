@@ -16,3 +16,6 @@ next-env.d.ts
 
 # vercel
 .vercel/
+
+# archived previous versions (local only)
+_archive-v1-v2/

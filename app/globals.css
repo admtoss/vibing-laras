@@ -3,7 +3,6 @@
 @theme inline {
   --font-sans: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
-  --font-serif: var(--font-cormorant), "Cormorant", Georgia, serif;
 }
 
 html {

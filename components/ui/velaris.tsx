@@ -176,14 +176,15 @@ const Velaris = ({
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
+    const bgRgb = hexToRgb(bg);
+    const colorsFlat = new Float32Array(colors.slice(0, 4).flatMap(hexToRgb));
+
     const draw = (t: number) => {
       gl.uniform2f(locs.res, canvas.width, canvas.height);
       gl.uniform1f(locs.time, t * 0.001 * speed);
       gl.uniform1f(locs.grain, grain);
-      gl.uniform3f(locs.bg, ...hexToRgb(bg));
-
-      const flat = new Float32Array(colors.slice(0, 4).flatMap(hexToRgb));
-      gl.uniform3fv(locs.colors, flat);
+      gl.uniform3f(locs.bg, ...bgRgb);
+      gl.uniform3fv(locs.colors, colorsFlat);
 
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };

@@ -27,6 +27,7 @@ const imgSubmitIcon = `${A}/47929.svg`;
 const imgReceipt = `${A}/1563f.png`;
 
 export type ChatLang = "en" | "id";
+export type ChatVariant = "default" | "v3";
 
 type SummaryFieldRow = {
   label: string;
@@ -198,6 +199,117 @@ const CHAT_COPY: Record<
   },
 };
 
+const CHAT_COPY_V3: typeof CHAT_COPY = {
+  en: {
+    subtitle: "",
+    placeholder: "Drop a receipt, invoice, or ask Laras...",
+    timestamp: "Today, 09:14 · Company Workspace",
+    greeting:
+      "Hi! I'm Laras. Send me a receipt or invoice whenever you're ready, and I'll handle the rest.",
+    userPrompt: "Please record this transaction",
+    typing: "Laras is reading Invoice-sewa-November.pdf",
+    f3Reply:
+      "Got it. Here are the details from Invoice-sewa-November.pdf. Review or edit any field before confirming:",
+    tableHeader: "1 file · Invoice-sewa-November.pdf",
+    editable: "editable",
+    suggestionLabel: "suggested by Laras",
+    summaryRows: [
+      { label: "Vendor", value: "Graha Mandiri Office" },
+      {
+        label: "Activity",
+        value: "Office Rent · November",
+        suggested: true,
+      },
+      { label: "Date", value: "26 Nov 2026" },
+      { label: "Total", value: "Rp 18,500,000", bold: true },
+    ],
+    saveContinueBtn: "Confirm",
+    f4ReadyTitle: "Shall I send the memo to Ibu Ratna?",
+    badgeExpense: "EXPENSE",
+    badgeDraft: "Draft",
+    memoTitle: "Office Rent · November 2026",
+    itemsMeta: "1 Item • 1 Invoice",
+    filesLink: "Invoice-sewa-November.pdf",
+    memoNumberLabel: "MEMO NUMBER",
+    memoNumberValue: "EXP-2026-1108",
+    saveBtn: "Save",
+    submitBtn: "Yes, send it",
+    f5SubmittedIntro:
+      "Sent. The memo is with Ibu Ratna in Finance, then Pak Budi for the final approval.",
+    requestedBy: "Routed to Ibu Ratna → Pak Budi",
+    expiresIn: "Due in 3 days",
+    summaryByLarasLabel: "NOTE FOR APPROVERS",
+    summaryByLarasBody:
+      "Office rent for November is Rp 18,500,000. October was Rp 17,000,000 and nothing on the invoice explains the increase.",
+    flagPill: "Higher than last month",
+    approveMobileOnly: "Approve via Mobile App",
+    amount: "Rp 18,500,000",
+    tooltips: {
+      f0: { label: "Just Send the File", body: "Photo, PDF, or forwarded invoice" },
+      f1: { label: "No Forms Needed", body: "Laras reads every detail for you" },
+      f2: { label: "Smart Draft Fields", body: "Auto-filled and ready to review" },
+      f3: { label: "Confirm in One Tap", body: "Review before sending to your manager" },
+      f4: { label: "Routed with Context", body: "Sent to Finance, then final approver" },
+    },
+  },
+  id: {
+    subtitle: "",
+    placeholder: "Kirim nota, invoice, atau tanya Laras...",
+    timestamp: "Hari ini, 09.14 · Workspace Perusahaan",
+    greeting:
+      "Halo! Saya Laras. Kirim saja foto nota atau invoice kapan pun siap, biar saya yang bereskan sisanya.",
+    userPrompt: "Tolong catat transaksi ini",
+    typing: "Laras sedang membaca Invoice-sewa-November.pdf",
+    f3Reply:
+      "Siap. Berikut rincian dari Invoice-sewa-November.pdf. Silakan periksa atau ubah isian sebelum konfirmasi:",
+    tableHeader: "1 file · Invoice-sewa-November.pdf",
+    editable: "bisa diedit",
+    suggestionLabel: "saran dari Laras",
+    summaryRows: [
+      { label: "Vendor", value: "Graha Mandiri Office" },
+      {
+        label: "Kegiatan",
+        value: "Sewa Kantor · November",
+        suggested: true,
+      },
+      { label: "Tanggal", value: "26 Nov 2026" },
+      { label: "Total", value: "Rp 18.500.000", bold: true },
+    ],
+    saveContinueBtn: "Konfirmasi",
+    f4ReadyTitle: "Kirim memonya ke Ibu Ratna?",
+    badgeExpense: "PENGELUARAN",
+    badgeDraft: "Draf",
+    memoTitle: "Sewa Kantor · November 2026",
+    itemsMeta: "1 Item • 1 Invoice",
+    filesLink: "Invoice-sewa-November.pdf",
+    memoNumberLabel: "NOMOR MEMO",
+    memoNumberValue: "EXP-2026-1108",
+    saveBtn: "Simpan",
+    submitBtn: "Ya, kirim",
+    f5SubmittedIntro:
+      "Terkirim. Memo sudah masuk ke Ibu Ratna di Finance, lalu ke Pak Budi untuk persetujuan akhir.",
+    requestedBy: "Diteruskan ke Ibu Ratna → Pak Budi",
+    expiresIn: "Jatuh tempo 3 hari lagi",
+    summaryByLarasLabel: "CATATAN UNTUK APPROVER",
+    summaryByLarasBody:
+      "Tagihan sewa kantor November Rp 18.500.000. Bulan Oktober Rp 17.000.000 dan tidak ada keterangan kenaikan di invoice.",
+    flagPill: "Lebih tinggi dari bulan lalu",
+    approveMobileOnly: "Setujui lewat Aplikasi HP",
+    amount: "Rp 18.500.000",
+    tooltips: {
+      f0: { label: "Cukup Kirim File", body: "Foto nota, PDF, atau invoice" },
+      f1: { label: "Tanpa Isi Form", body: "Laras langsung membaca invoicenya" },
+      f2: { label: "Isian Draf Otomatis", body: "Terisi otomatis dan bisa diedit" },
+      f3: { label: "Konfirmasi Sekali Klik", body: "Tinjau sebelum dikirim ke atasan" },
+      f4: { label: "Diteruskan Lengkap", body: "Masuk ke Finance, lalu approver akhir" },
+    },
+  },
+};
+
+function getChatCopy(lang: ChatLang, variant: ChatVariant) {
+  return variant === "v3" ? CHAT_COPY_V3[lang] : CHAT_COPY[lang];
+}
+
 // ── Inline Micro-Icons Matching Product UI ───────────────────────────────────
 
 function AmberWarnIcon({ size = 14 }: { size?: number }) {
@@ -231,12 +343,54 @@ function LarasSparkleIcon() {
   );
 }
 
+function ExpenseBanknoteIcon() {
+  return (
+    <svg
+      aria-hidden
+      width="14"
+      height="14"
+      viewBox="0 0 20 20"
+      fill="none"
+      className="shrink-0"
+    >
+      <rect
+        x="2"
+        y="4.5"
+        width="11.5"
+        height="8"
+        rx="2"
+        stroke="white"
+        strokeWidth="1.6"
+      />
+      <rect
+        x="5.5"
+        y="7.5"
+        width="12.5"
+        height="8.5"
+        rx="2"
+        fill="#1976d2"
+        stroke="white"
+        strokeWidth="1.6"
+      />
+      <circle cx="11.75" cy="11.75" r="1.9" stroke="white" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
 // ── Shared sub-components ────────────────────────────────────────────────────
 
-function ChatHeader({ subtitle }: { subtitle: string }) {
+function ChatHeader({
+  subtitle,
+  showSubtitle = true,
+}: {
+  subtitle: string;
+  showSubtitle?: boolean;
+}) {
   return (
     <div
-      className="flex w-full shrink-0 items-center justify-center px-4 pt-3 pb-[6px] text-center"
+      className={`flex w-full shrink-0 items-center justify-center px-4 text-center ${
+        showSubtitle ? "pt-3 pb-[6px]" : "py-3.5"
+      }`}
       style={{ borderBottom: "1px solid #e0e0e0", textAlign: "center" }}
     >
       <div
@@ -246,9 +400,11 @@ function ChatHeader({ subtitle }: { subtitle: string }) {
         <span style={{ fontSize: 16, lineHeight: "22px", color: "#0a121b", fontWeight: 600 }}>
           Laras
         </span>
-        <span style={{ fontSize: 11, lineHeight: "18px", color: "#14745A", fontWeight: 600 }}>
-          {subtitle}
-        </span>
+        {showSubtitle && (
+          <span style={{ fontSize: 11, lineHeight: "18px", color: "#14745A", fontWeight: 600 }}>
+            {subtitle}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -319,9 +475,11 @@ function InputBar({
 function ProofAttachments({
   compact = false,
   lang = "id",
+  singleCard = false,
 }: {
   compact?: boolean;
   lang?: ChatLang;
+  singleCard?: boolean;
 }) {
   const h = compact ? 64 : 74;
   return (
@@ -352,57 +510,61 @@ function ProofAttachments({
         )}
       </div>
 
-      {/* 2. Vendor PDF invoice */}
-      <div
-        className="flex shrink-0 flex-col justify-between p-2.5 text-left"
-        style={{
-          width: compact ? 132 : 146,
-          height: h,
-          border: "1px solid #cfd8dc",
-          borderRadius: 10,
-          background: "#f8fafc",
-        }}
-      >
-        <div className="flex items-center gap-1.5">
-          <span
-            className="rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wide uppercase"
-            style={{ background: "#fee2e2", color: "#991b1b" }}
+      {!singleCard && (
+        <>
+          {/* 2. Vendor PDF invoice */}
+          <div
+            className="flex shrink-0 flex-col justify-between p-2.5 text-left"
+            style={{
+              width: compact ? 132 : 146,
+              height: h,
+              border: "1px solid #cfd8dc",
+              borderRadius: 10,
+              background: "#f8fafc",
+            }}
           >
-            PDF
-          </span>
-          <span className="truncate text-[11px] font-semibold text-[#0b1f33]">
-            INV-042.pdf
-          </span>
-        </div>
-        <span className="truncate text-[10px] text-[#607d8b]">PT Sumber Kertas</span>
-      </div>
+            <div className="flex items-center gap-1.5">
+              <span
+                className="rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wide uppercase"
+                style={{ background: "#fee2e2", color: "#991b1b" }}
+              >
+                PDF
+              </span>
+              <span className="truncate text-[11px] font-semibold text-[#0b1f33]">
+                INV-042.pdf
+              </span>
+            </div>
+            <span className="truncate text-[10px] text-[#607d8b]">PT Sumber Kertas</span>
+          </div>
 
-      {/* 3. Marketplace screenshot */}
-      <div
-        className="flex shrink-0 flex-col justify-between p-2.5 text-left"
-        style={{
-          width: compact ? 132 : 146,
-          height: h,
-          border: "1px solid #cfd8dc",
-          borderRadius: 10,
-          background: "#f0fdf4",
-        }}
-      >
-        <div className="flex items-center gap-1.5">
-          <span
-            className="rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wide uppercase"
-            style={{ background: "#dcfce7", color: "#166534" }}
+          {/* 3. Marketplace screenshot */}
+          <div
+            className="flex shrink-0 flex-col justify-between p-2.5 text-left"
+            style={{
+              width: compact ? 132 : 146,
+              height: h,
+              border: "1px solid #cfd8dc",
+              borderRadius: 10,
+              background: "#f0fdf4",
+            }}
           >
-            IMG
-          </span>
-          <span className="truncate text-[11px] font-semibold text-[#0b1f33]">
-            order-chat.png
-          </span>
-        </div>
-        <span className="truncate text-[10px] text-[#607d8b]">
-          {lang === "id" ? "Screenshot Belanja" : "Marketplace Screenshot"}
-        </span>
-      </div>
+            <div className="flex items-center gap-1.5">
+              <span
+                className="rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wide uppercase"
+                style={{ background: "#dcfce7", color: "#166534" }}
+              >
+                IMG
+              </span>
+              <span className="truncate text-[11px] font-semibold text-[#0b1f33]">
+                order-chat.png
+              </span>
+            </div>
+            <span className="truncate text-[10px] text-[#607d8b]">
+              {lang === "id" ? "Screenshot Belanja" : "Marketplace Screenshot"}
+            </span>
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -467,15 +629,17 @@ function Tooltip({
 function Frame1Content({
   subPhase,
   lang,
+  variant = "default",
   reduce,
   isPaused,
 }: {
   subPhase: number;
   lang: ChatLang;
+  variant?: ChatVariant;
   reduce: boolean | null;
   isPaused: boolean;
 }) {
-  const c = CHAT_COPY[lang];
+  const c = getChatCopy(lang, variant);
   const [typed, setTyped] = useState(reduce ? c.greeting : "");
 
   useEffect(() => {
@@ -549,10 +713,12 @@ function Frame1Content({
                 )}
               </p>
             </div>
-            <div className="absolute top-[6px] right-[7px] h-4 w-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt="" className="h-full w-full" src={imgQuestionMark} />
-            </div>
+            {variant !== "v3" && (
+              <div className="absolute top-[6px] right-[7px] h-4 w-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img alt="" className="h-full w-full" src={imgQuestionMark} />
+              </div>
+            )}
           </div>
 
           <AnimatePresence>
@@ -582,23 +748,38 @@ function Frame1Content({
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.35 }}
               >
-                <ProofAttachments lang={lang} />
+                <ProofAttachments lang={lang} singleCard={variant === "v3"} />
               </motion.div>
             )}
           </AnimatePresence>
           <div className="flex h-9 items-center text-left">
-            <p
-              style={{
-                fontFamily: "var(--font-geist), ui-sans-serif, system-ui, sans-serif",
-                fontWeight: 500,
-                fontSize: 15,
-                lineHeight: "22px",
-                color: "#212121",
-                textAlign: "left",
-              }}
-            >
-              {c.userPrompt}
-            </p>
+            {variant === "v3" && subPhase < 3 ? (
+              <p
+                style={{
+                  fontFamily: "var(--font-geist), ui-sans-serif, system-ui, sans-serif",
+                  fontWeight: 400,
+                  fontSize: 15,
+                  lineHeight: "22px",
+                  color: "#98A2B3",
+                  textAlign: "left",
+                }}
+              >
+                {c.placeholder}
+              </p>
+            ) : (
+              <p
+                style={{
+                  fontFamily: "var(--font-geist), ui-sans-serif, system-ui, sans-serif",
+                  fontWeight: 500,
+                  fontSize: 15,
+                  lineHeight: "22px",
+                  color: "#212121",
+                  textAlign: "left",
+                }}
+              >
+                {c.userPrompt}
+              </p>
+            )}
           </div>
           <div className="flex items-center justify-between">
             <div className="cursor-pointer p-2">
@@ -653,8 +834,14 @@ function Frame1Content({
 
 // ── Frame 2: User kirim 3 bukti sekaligus, Laras membaca file ────────────────
 
-function Frame2Content({ lang }: { lang: ChatLang }) {
-  const c = CHAT_COPY[lang];
+function Frame2Content({
+  lang,
+  variant = "default",
+}: {
+  lang: ChatLang;
+  variant?: ChatVariant;
+}) {
+  const c = getChatCopy(lang, variant);
   return (
     <>
       <div className="flex min-h-0 flex-1 flex-col justify-end gap-5 overflow-hidden px-5 py-4">
@@ -672,7 +859,7 @@ function Frame2Content({ lang }: { lang: ChatLang }) {
               boxShadow: "0 1px 2px 0 rgba(0,0,0,0.05)",
             }}
           >
-            <ProofAttachments compact lang={lang} />
+            <ProofAttachments compact lang={lang} singleCard={variant === "v3"} />
             <p
               className="text-left"
               style={{
@@ -730,8 +917,14 @@ function Frame2Content({ lang }: { lang: ChatLang }) {
 
 // ── Frame 3: Ringkasan Draf (Tanpa Analisa Spike/Pajak — Hanya Field + Suggestion by Laras) ─
 
-function Frame3Content({ lang }: { lang: ChatLang }) {
-  const c = CHAT_COPY[lang];
+function Frame3Content({
+  lang,
+  variant = "default",
+}: {
+  lang: ChatLang;
+  variant?: ChatVariant;
+}) {
+  const c = getChatCopy(lang, variant);
 
   return (
     <>
@@ -906,8 +1099,14 @@ function Frame3Content({ lang }: { lang: ChatLang }) {
 
 // ── Frame 4: Kartu Memo Draft Siap Diajukan (Klik Submit Approval) ───────────
 
-function Frame4Content({ lang }: { lang: ChatLang }) {
-  const c = CHAT_COPY[lang];
+function Frame4Content({
+  lang,
+  variant = "default",
+}: {
+  lang: ChatLang;
+  variant?: ChatVariant;
+}) {
+  const c = getChatCopy(lang, variant);
   return (
     <>
       <div
@@ -983,11 +1182,15 @@ function Frame4Content({ lang }: { lang: ChatLang }) {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
                   <div
-                    className="flex items-center gap-1 rounded-full px-2.5 py-0.5"
+                    className="flex items-center gap-1.5 rounded-full px-2.5 py-0.5"
                     style={{ background: "#1976d2" }}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img alt="" className="h-3.5 w-3.5" src={imgReceiptRefund} />
+                    {variant === "v3" ? (
+                      <ExpenseBanknoteIcon />
+                    ) : (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img alt="" className="h-3.5 w-3.5" src={imgReceiptRefund} />
+                    )}
                     <span
                       style={{
                         fontFamily: "var(--font-geist), ui-sans-serif, system-ui, sans-serif",
@@ -1173,8 +1376,14 @@ function Frame4Content({ lang }: { lang: ChatLang }) {
 
 // ── Frame 5: Setelah Memo Diajukan → Muncul Analisa & Flag Laras (Gambar 2 & 3) ─
 
-function Frame5Content({ lang }: { lang: ChatLang }) {
-  const c = CHAT_COPY[lang];
+function Frame5Content({
+  lang,
+  variant = "default",
+}: {
+  lang: ChatLang;
+  variant?: ChatVariant;
+}) {
+  const c = getChatCopy(lang, variant);
   return (
     <>
       <div
@@ -1254,11 +1463,15 @@ function Frame5Content({ lang }: { lang: ChatLang }) {
               {/* Top Badge + Amount */}
               <div className="flex items-center justify-between gap-2">
                 <div
-                  className="flex items-center gap-1 rounded-full px-2.5 py-0.5"
-                  style={{ background: "#0d8a72" }}
+                  className="flex items-center gap-1.5 rounded-full px-2.5 py-0.5"
+                  style={{ background: variant === "v3" ? "#1976d2" : "#0d8a72" }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img alt="" className="h-3.5 w-3.5" src={imgReceiptRefund} />
+                  {variant === "v3" ? (
+                    <ExpenseBanknoteIcon />
+                  ) : (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img alt="" className="h-3.5 w-3.5" src={imgReceiptRefund} />
+                  )}
                   <span
                     style={{
                       fontFamily: "var(--font-geist), ui-sans-serif, system-ui, sans-serif",
@@ -1423,44 +1636,56 @@ function getTooltip(
   frame: number,
   subPhase: number,
   lang: ChatLang,
+  variant: ChatVariant,
   scale: number,
 ): TooltipDef | null {
-  const t = CHAT_COPY[lang].tooltips;
+  const t = getChatCopy(lang, variant).tooltips;
   const inset = scale < 0.9;
+  const isV3 = variant === "v3";
   if (frame === 0 && subPhase >= 2)
     return {
       label: t.f0.label,
       body: t.f0.body,
       bg: "#f5f4ef",
-      style: { left: 382, top: 276, width: 228 },
+      style: isV3
+        ? { right: inset ? 16 : -16, top: 210, width: "max-content", maxWidth: 290 }
+        : { left: 382, top: 276, width: 228 },
     };
   if (frame === 1)
     return {
       label: t.f1.label,
       body: t.f1.body,
       bg: "#eaf1f3",
-      style: { left: inset ? 16 : -21, top: 392, width: 214 },
+      style: isV3
+        ? { left: inset ? 16 : -21, top: 104, width: "max-content", maxWidth: 290 }
+        : { left: inset ? 16 : -21, top: 392, width: 214 },
     };
   if (frame === 2)
     return {
       label: t.f2.label,
       body: t.f2.body,
       bg: "#eef6ff",
-      style: { right: inset ? 16 : -16, top: 370, width: 220 },
+      style: isV3
+        ? { right: inset ? 16 : -16, top: 72, width: "max-content", maxWidth: 290 }
+        : { right: inset ? 16 : -16, top: 370, width: 220 },
     };
   if (frame === 3)
     return {
       label: t.f3.label,
       body: t.f3.body,
       bg: "#E9F3EC",
-      style: { left: inset ? 16 : -22, top: 150, width: 210 },
+      style: isV3
+        ? { left: inset ? 16 : -22, top: 76, width: "max-content", maxWidth: 290 }
+        : { left: inset ? 16 : -22, top: 150, width: 210 },
     };
   if (frame === 4)
     return {
       label: t.f4.label,
       body: t.f4.body,
       bg: "#FFFBEB",
-      style: { right: inset ? 16 : -16, top: 396, width: 222 },
+      style: isV3
+        ? { right: inset ? 16 : -16, top: 78, width: "max-content", maxWidth: 290 }
+        : { right: inset ? 16 : -16, top: 396, width: 222 },
     };
   return null;
 }
@@ -1470,13 +1695,25 @@ function getTooltip(
 const BASE_W = 646;
 const BASE_H = 710;
 
-export function ChatSimulation({ lang = "en" }: { lang?: ChatLang }) {
+export function ChatSimulation({
+  lang = "en",
+  variant = "default",
+  showSubtitle = true,
+  delayMultiplier = 1,
+  heroSectionId,
+}: {
+  lang?: ChatLang;
+  variant?: ChatVariant;
+  showSubtitle?: boolean;
+  delayMultiplier?: number;
+  heroSectionId?: string;
+}) {
   const reduce = useReducedMotion();
   const [frame, setFrame] = useState(0);
   const [subPhase, setSubPhase] = useState(0);
   const [cycleKey, setCycleKey] = useState(0);
   const [scale, setScale] = useState(1);
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(!heroSectionId);
   const [isTabHidden, setIsTabHidden] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -1498,11 +1735,18 @@ export function ChatSimulation({ lang = "en" }: { lang?: ChatLang }) {
     if (isPaused) return;
     const [duration, subs] = FRAME_CONFIG[frame];
     subs.forEach((delay, i) => {
-      timers.current.push(setTimeout(() => setSubPhase(i + 1), delay));
+      timers.current.push(
+        setTimeout(() => setSubPhase(i + 1), Math.round(delay * delayMultiplier))
+      );
     });
-    timers.current.push(setTimeout(() => setFrame((f) => (f + 1) % TOTAL_FRAMES), duration));
+    timers.current.push(
+      setTimeout(
+        () => setFrame((f) => (f + 1) % TOTAL_FRAMES),
+        Math.round(duration * delayMultiplier)
+      )
+    );
     return clearTimers;
-  }, [frame, lang, cycleKey, reduce, isPaused]);
+  }, [frame, lang, cycleKey, reduce, isPaused, delayMultiplier]);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -1513,13 +1757,27 @@ export function ChatSimulation({ lang = "en" }: { lang?: ChatLang }) {
     });
     ro.observe(el);
 
+    const observeTarget = heroSectionId
+      ? document.getElementById(heroSectionId) ?? el
+      : el;
+
     const io =
       typeof IntersectionObserver !== "undefined"
-        ? new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), {
-            threshold: 0,
-          })
+        ? new IntersectionObserver(
+            ([entry]) => {
+              const inView = entry.isIntersecting;
+              setIsVisible(inView);
+              if (heroSectionId && inView) {
+                setFrame(0);
+                setCycleKey((k) => k + 1);
+              }
+            },
+            {
+              threshold: heroSectionId ? 0.15 : 0,
+            }
+          )
         : null;
-    io?.observe(el);
+    io?.observe(observeTarget);
 
     const onVis = () => setIsTabHidden(document.hidden);
     document.addEventListener("visibilitychange", onVis);
@@ -1529,9 +1787,9 @@ export function ChatSimulation({ lang = "en" }: { lang?: ChatLang }) {
       io?.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, []);
+  }, [heroSectionId]);
 
-  const tooltipDef = getTooltip(frame, subPhase, lang, scale);
+  const tooltipDef = getTooltip(frame, subPhase, lang, variant, scale);
 
   return (
     <div ref={wrapRef} className="relative mx-auto w-full max-w-[646px]">
@@ -1574,67 +1832,76 @@ export function ChatSimulation({ lang = "en" }: { lang?: ChatLang }) {
                   "0px 0px 0px 0px rgba(255,255,255,0.4), 0px 24px 80px 0px rgba(0,0,0,0.1)",
               }}
             >
-              <ChatHeader subtitle={CHAT_COPY[lang].subtitle} />
+              <ChatHeader
+                subtitle={getChatCopy(lang, variant).subtitle}
+                showSubtitle={showSubtitle}
+              />
 
               <AnimatePresence mode="wait">
                 {frame === 0 && (
                   <motion.div
-                    key={`f1-${lang}`}
+                    key={`f1-${lang}-${variant}`}
                     className="flex min-h-0 flex-1 flex-col"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.45 }}
                   >
-                    <Frame1Content subPhase={subPhase} lang={lang} reduce={reduce} isPaused={isPaused} />
+                    <Frame1Content
+                      subPhase={subPhase}
+                      lang={lang}
+                      variant={variant}
+                      reduce={reduce}
+                      isPaused={isPaused}
+                    />
                   </motion.div>
                 )}
                 {frame === 1 && (
                   <motion.div
-                    key={`f2-${lang}`}
+                    key={`f2-${lang}-${variant}`}
                     className="flex min-h-0 flex-1 flex-col"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.45 }}
                   >
-                    <Frame2Content lang={lang} />
+                    <Frame2Content lang={lang} variant={variant} />
                   </motion.div>
                 )}
                 {frame === 2 && (
                   <motion.div
-                    key={`f3-${lang}`}
+                    key={`f3-${lang}-${variant}`}
                     className="flex min-h-0 flex-1 flex-col"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.45 }}
                   >
-                    <Frame3Content lang={lang} />
+                    <Frame3Content lang={lang} variant={variant} />
                   </motion.div>
                 )}
                 {frame === 3 && (
                   <motion.div
-                    key={`f4-${lang}`}
+                    key={`f4-${lang}-${variant}`}
                     className="flex min-h-0 flex-1 flex-col"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.45 }}
                   >
-                    <Frame4Content lang={lang} />
+                    <Frame4Content lang={lang} variant={variant} />
                   </motion.div>
                 )}
                 {frame === 4 && (
                   <motion.div
-                    key={`f5-${lang}`}
+                    key={`f5-${lang}-${variant}`}
                     className="flex min-h-0 flex-1 flex-col"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.45 }}
                   >
-                    <Frame5Content lang={lang} />
+                    <Frame5Content lang={lang} variant={variant} />
                   </motion.div>
                 )}
               </AnimatePresence>
