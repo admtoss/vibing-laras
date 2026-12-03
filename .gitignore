@@ -19,3 +19,6 @@ next-env.d.ts
 
 # archived previous versions (local only)
 _archive-v1-v2/
+
+# local design reference assets
+Interactive reference/

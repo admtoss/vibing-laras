@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 export const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -11,6 +11,29 @@ export const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
  */
 export const LARAS_SIGNATURE_GRADIENT =
   "linear-gradient(135deg, #B15B10 0%, #B57E57 37.5%, #61908E 75%, #3C9FB0 100%)";
+
+/**
+ * Soft warm-bronze to aqua-teal gradient surface for User Input Chat Bubbles.
+ * Paired with Deep Navy (#0B1F33) text for crisp contrast.
+ */
+export const LARAS_USER_BUBBLE_BG =
+  "linear-gradient(225deg, rgba(193, 141, 63, 0.42) 0%, rgba(132, 212, 225, 0.42) 100%), #FFFFFF";
+
+/**
+ * Raised / pillow-embossed button styles for CTA actions inside Laras response cards.
+ */
+export const LARAS_RAISED_BTN_PRIMARY_STYLE: CSSProperties = {
+  background: "linear-gradient(180deg, #2D4E70 0%, #1F3A56 48%, #172D44 100%)",
+  boxShadow:
+    "inset 0 2px 3px rgba(255, 255, 255, 0.28), inset 0 -3px 5px rgba(7, 17, 29, 0.45), 0 3px 8px -2px rgba(11, 31, 51, 0.28), 0 1px 2px rgba(11, 31, 51, 0.16)",
+};
+
+export const LARAS_RAISED_BTN_SECONDARY_STYLE: CSSProperties = {
+  background: "linear-gradient(180deg, #F7F7F5 0%, #ECECE8 100%)",
+  border: "1.25px solid #1E3854",
+  boxShadow:
+    "inset 0 1.5px 2px rgba(255, 255, 255, 0.92), inset 0 -2px 3px rgba(11, 31, 51, 0.06), 0 2px 5px -2px rgba(11, 31, 51, 0.12)",
+};
 
 /**
  * Atmospheric dark executive surface derived from HERO_BG_V3 (#151e2c) & HERO_COLORS_V3
@@ -233,5 +256,79 @@ export function LarasGradientBar({ className = "" }: { className?: string }) {
       className={`h-[2.5px] w-full ${className}`}
       style={{ background: LARAS_SIGNATURE_GRADIENT }}
     />
+  );
+}
+
+/**
+ * Laras Initial 'L' Avatar badge matching the Meet Laras chat header and bubbles.
+ */
+export function LarasInitialAvatar({
+  size = "md",
+  showOnline = false,
+  onlineRingClass = "ring-[#F4F3EC]",
+  processing = false,
+  reduce = false,
+}: {
+  size?: "sm" | "md";
+  showOnline?: boolean;
+  onlineRingClass?: string;
+  processing?: boolean;
+  reduce?: boolean;
+}) {
+  const uid = useId().replace(/:/g, "");
+  const gradId = `laras-initial-l-${uid}`;
+  const isSm = size === "sm";
+
+  return (
+    <span
+      className={`relative inline-flex shrink-0 items-center justify-center bg-[#FAF9F5] ring-1 ring-[#E0DED6] shadow-[0_4px_12px_-4px_rgba(11,31,51,0.1)] ${
+        isSm ? "h-8 w-8 rounded-[10px]" : "h-9 w-9 rounded-[11px]"
+      }`}
+    >
+      <motion.svg
+        width={isSm ? 14 : 16}
+        height={isSm ? 16 : 18}
+        viewBox="0 0 16 18"
+        fill="none"
+        aria-hidden
+        animate={
+          processing && !reduce
+            ? { opacity: [1, 0.55, 1], scale: [1, 1.06, 1] }
+            : undefined
+        }
+        transition={
+          processing && !reduce
+            ? { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
+            : undefined
+        }
+      >
+        <defs>
+          <linearGradient
+            id={gradId}
+            x1="3"
+            y1="1"
+            x2="13"
+            y2="17"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#B15B10" />
+            <stop offset="40%" stopColor="#B57E57" />
+            <stop offset="75%" stopColor="#3C9FB0" />
+            <stop offset="100%" stopColor="#61908E" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M3.2 2.2H6.1V13.3H13.2V15.8H3.2V2.2Z"
+          fill={`url(#${gradId})`}
+        />
+      </motion.svg>
+
+      {showOnline && (
+        <span
+          aria-hidden
+          className={`absolute -right-[3px] -bottom-[3px] h-2.5 w-2.5 rounded-full bg-[#0D6E52] ring-2 ${onlineRingClass}`}
+        />
+      )}
+    </span>
   );
 }

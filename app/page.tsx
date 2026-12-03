@@ -153,7 +153,7 @@ function HeroV3({ lang }: { lang: LangV3 }) {
             lang={lang}
             variant="v3"
             showSubtitle={false}
-            delayMultiplier={1.6}
+            delayMultiplier={1}
             heroSectionId="top"
           />
         </motion.div>
@@ -261,13 +261,14 @@ function BridgeSectionV3({ lang }: { lang: LangV3 }) {
       gsap.set(wordNodes, { opacity: 0.16 });
       gsap.to(wordNodes, {
         opacity: 1,
-        stagger: 0.12,
+        duration: 0.35,
+        stagger: 0.08,
         ease: "none",
         scrollTrigger: {
           trigger: el,
-          start: "top 80%",
-          end: "bottom 42%",
-          scrub: 0.25,
+          start: "top 92%",
+          end: "bottom 65%",
+          scrub: 0.2,
           invalidateOnRefresh: true,
         },
       });

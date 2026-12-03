@@ -15,12 +15,15 @@ import {
   Sparkle,
   WarningCircle,
 } from "@phosphor-icons/react";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { LangV3 } from "@/components/v3/v3-copy";
 import {
   EASE_OUT,
+  LARAS_RAISED_BTN_PRIMARY_STYLE,
+  LARAS_RAISED_BTN_SECONDARY_STYLE,
   LARAS_SIGNATURE_GRADIENT,
-  LarasGradientBar,
+  LARAS_USER_BUBBLE_BG,
+  LarasInitialAvatar,
 } from "@/components/ui/illustration-primitives";
 
 export const EASE_UI = "cubic-bezier(0.2, 0.8, 0.2, 1)";
@@ -99,75 +102,6 @@ export function useChatSimulationTimeline(activeKey: number | string) {
 
 // ── Shared Styleguide-Compliant Chat Primitives ──────────────────────────────
 
-function LarasInitialAvatar({
-  size = "md",
-  showOnline = false,
-  processing = false,
-  reduce = false,
-}: {
-  size?: "sm" | "md";
-  showOnline?: boolean;
-  processing?: boolean;
-  reduce?: boolean;
-}) {
-  const uid = useId().replace(/:/g, "");
-  const gradId = `laras-initial-l-${uid}`;
-  const isSm = size === "sm";
-
-  return (
-    <span
-      className={`relative inline-flex shrink-0 items-center justify-center bg-[#FAF9F5] ring-1 ring-[#E0DED6] shadow-[0_4px_12px_-4px_rgba(11,31,51,0.1)] ${
-        isSm ? "h-8 w-8 rounded-[10px]" : "h-9 w-9 rounded-[11px]"
-      }`}
-    >
-      <motion.svg
-        width={isSm ? 14 : 16}
-        height={isSm ? 16 : 18}
-        viewBox="0 0 16 18"
-        fill="none"
-        aria-hidden
-        animate={
-          processing && !reduce
-            ? { opacity: [1, 0.55, 1], scale: [1, 1.06, 1] }
-            : undefined
-        }
-        transition={
-          processing && !reduce
-            ? { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
-            : undefined
-        }
-      >
-        <defs>
-          <linearGradient
-            id={gradId}
-            x1="3"
-            y1="1"
-            x2="13"
-            y2="17"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#B15B10" />
-            <stop offset="40%" stopColor="#B57E57" />
-            <stop offset="75%" stopColor="#3C9FB0" />
-            <stop offset="100%" stopColor="#61908E" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M3.2 2.2H6.1V13.3H13.2V15.8H3.2V2.2Z"
-          fill={`url(#${gradId})`}
-        />
-      </motion.svg>
-
-      {showOnline && (
-        <span
-          aria-hidden
-          className="absolute -right-[3px] -bottom-[3px] h-2.5 w-2.5 rounded-full bg-[#0D6E52] ring-2 ring-[#F4F3EC]"
-        />
-      )}
-    </span>
-  );
-}
-
 function ChatPill({
   tone,
   icon,
@@ -215,9 +149,12 @@ function UserRequestBubble({
       transition={{ duration: 0.45, ease: EASE_OUT }}
       className="ml-auto flex max-w-[88%] flex-col items-end"
     >
-      <div className="rounded-[16px_16px_4px_16px] bg-[#0B1F33] px-3.5 py-2.5 text-white shadow-[0_10px_24px_-8px_rgba(11,31,51,0.22)]">
+      <div
+        className="rounded-[16px_4px_16px_16px] px-3.5 py-2.5 text-[#0B1F33] ring-1 ring-[#0B1F33]/6 shadow-[0_8px_22px_-8px_rgba(11,31,51,0.12)]"
+        style={{ background: LARAS_USER_BUBBLE_BG }}
+      >
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/12 text-white">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/80 text-[#0B1F33] ring-1 ring-[#0B1F33]/8">
             {fileType === "pdf" ? (
               <FilePdf size={15} weight="duotone" />
             ) : fileType === "audit" ? (
@@ -227,18 +164,18 @@ function UserRequestBubble({
             )}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-[12.5px] font-semibold tracking-tight text-white">
+            <p className="truncate text-[12.5px] font-semibold tracking-tight text-[#0B1F33]">
               {fileName}
             </p>
             {amount && (
-              <p className="font-mono text-[11px] text-white/70 tabular-nums">
+              <p className="font-mono text-[11px] font-medium text-[#475467] tabular-nums">
                 {amount}
               </p>
             )}
           </div>
         </div>
         {note && (
-          <p className="mt-2 border-t border-white/12 pt-1.5 text-[12.5px] leading-snug text-white/90">
+          <p className="mt-2 border-t border-[#0B1F33]/10 pt-1.5 text-[12.5px] leading-snug text-[#0B1F33]/90">
             {note}
           </p>
         )}
@@ -344,7 +281,6 @@ function LarasResponseBubble({
       </div>
 
       <div className="min-w-0 flex-1 overflow-hidden rounded-[4px_16px_16px_16px] bg-white ring-1 ring-[#E5E3DA] shadow-[0_14px_34px_-10px_rgba(11,31,51,0.12),0_2px_6px_rgba(11,31,51,0.04)]">
-        <LarasGradientBar />
         <div className="p-4 sm:p-5">
           <span className="text-[12.5px] font-semibold tracking-tight text-[#0B1F33]">
             Laras
@@ -902,16 +838,22 @@ function ChatScenarioContent({
                         <button
                           type="button"
                           onClick={() => handleDateSelect("24")}
-                          className="inline-flex h-9 items-center rounded-full bg-[#0B1F33] px-4 text-[12px] font-semibold text-white transition-[transform,background-color] duration-150 hover:-translate-y-px hover:bg-[#163452] active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14745A]"
-                          style={{ transitionTimingFunction: EASE_UI }}
+                          className="inline-flex h-9 items-center rounded-[12px] px-4 text-[12px] font-semibold text-white transition-[transform,filter] duration-150 hover:-translate-y-px hover:brightness-105 active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14745A]"
+                          style={{
+                            ...LARAS_RAISED_BTN_PRIMARY_STYLE,
+                            transitionTimingFunction: EASE_UI,
+                          }}
                         >
                           24 Nov
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDateSelect("26")}
-                          className="inline-flex h-9 items-center rounded-full bg-[#F4F3EC] px-4 text-[12px] font-semibold text-[#0B1F33] ring-1 ring-[#E5E3DA] transition-[transform,background-color] duration-150 hover:-translate-y-px hover:bg-[#ECEAE1] active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14745A]"
-                          style={{ transitionTimingFunction: EASE_UI }}
+                          className="inline-flex h-9 items-center rounded-[12px] px-4 text-[12px] font-semibold text-[#1E3854] transition-[transform,filter] duration-150 hover:-translate-y-px hover:brightness-98 active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14745A]"
+                          style={{
+                            ...LARAS_RAISED_BTN_SECONDARY_STYLE,
+                            transitionTimingFunction: EASE_UI,
+                          }}
                         >
                           26 Nov
                         </button>
@@ -1055,8 +997,11 @@ function ChatScenarioContent({
                         <button
                           type="button"
                           onClick={() => handleRuleSelect("auto")}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0B1F33] px-4 text-[12px] font-semibold text-white transition-[transform,background-color] duration-150 hover:-translate-y-px hover:bg-[#163452] active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14745A]"
-                          style={{ transitionTimingFunction: EASE_UI }}
+                          className="inline-flex h-9 items-center gap-1.5 rounded-[12px] px-4 text-[12px] font-semibold text-white transition-[transform,filter] duration-150 hover:-translate-y-px hover:brightness-105 active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14745A]"
+                          style={{
+                            ...LARAS_RAISED_BTN_PRIMARY_STYLE,
+                            transitionTimingFunction: EASE_UI,
+                          }}
                         >
                           <Sparkle size={12} weight="fill" />
                           {isId ? "Ya, terapkan otomatis" : "Yes, apply automatically"}
@@ -1064,8 +1009,11 @@ function ChatScenarioContent({
                         <button
                           type="button"
                           onClick={() => handleRuleSelect("ask")}
-                          className="inline-flex h-9 items-center rounded-full bg-[#F4F3EC] px-4 text-[12px] font-medium text-[#0B1F33] ring-1 ring-[#E5E3DA] transition-[transform,background-color] duration-150 hover:-translate-y-px hover:bg-[#ECEAE1] active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14745A]"
-                          style={{ transitionTimingFunction: EASE_UI }}
+                          className="inline-flex h-9 items-center rounded-[12px] px-4 text-[12px] font-medium text-[#1E3854] transition-[transform,filter] duration-150 hover:-translate-y-px hover:brightness-98 active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14745A]"
+                          style={{
+                            ...LARAS_RAISED_BTN_SECONDARY_STYLE,
+                            transitionTimingFunction: EASE_UI,
+                          }}
                         >
                           {isId ? "Tanya setiap kali" : "Ask each time"}
                         </button>
