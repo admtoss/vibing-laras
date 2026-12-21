@@ -39,6 +39,7 @@ export type ComparisonRowV3 = {
 
 export type ServiceCardV3 = {
   id: "expenses" | "payables";
+  stepLabel: string;
   badge: string;
   title: string;
   desc: string;
@@ -321,6 +322,7 @@ export const COPY_V3: Record<
       cards: [
         {
           id: "expenses",
+          stepLabel: "Expenses",
           badge: "FINANCE · AVAILABLE NOW",
           title: "Expenses, handled.",
           desc: "Reimbursements, cash advances and everyday company spending. Your staff send the receipt or invoice. Laras does the rest.",
@@ -362,6 +364,7 @@ export const COPY_V3: Record<
         },
         {
           id: "payables",
+          stepLabel: "Payables",
           badge: "FINANCE · AVAILABLE NOW",
           title: "Payables, handled.",
           desc: "Supplier invoices, rent, subscriptions and every bill your company pays. Forward the invoice. Laras checks it before you pay it.",
@@ -665,6 +668,7 @@ export const COPY_V3: Record<
       cards: [
         {
           id: "expenses",
+          stepLabel: "Pengeluaran",
           badge: "FINANCE · TERSEDIA SEKARANG",
           title: "Pengeluaran Harian (Expenses)",
           desc: "Reimbursement, kasbon, dan belanja operasional harian. Staf cukup kirim nota atau invoice, dan Laras membereskan sisanya.",
@@ -705,6 +709,7 @@ export const COPY_V3: Record<
         },
         {
           id: "payables",
+          stepLabel: "Tagihan Vendor",
           badge: "FINANCE · TERSEDIA SEKARANG",
           title: "Tagihan Vendor (Payables)",
           desc: "Invoice supplier, sewa kantor, langganan, dan seluruh tagihan rutin perusahaan. Teruskan invoicenya, Laras cek sebelum dibayar.",

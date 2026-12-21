@@ -14,12 +14,14 @@
   "license": "ISC",
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
+    "@remotion/player": "^4.0.550",
     "clsx": "^2.1.1",
     "gsap": "^3.15.0",
     "motion": "^13.3.0",
     "next": "^15.5.25",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
+    "remotion": "^4.0.550",
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {

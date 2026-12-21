@@ -17,5 +17,5 @@
     "paths": { "@/*": ["./*"] }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "_archive-v1-v2"]
+  "exclude": ["node_modules", "_archive-v1-v2", "remotion-video"]
 }
